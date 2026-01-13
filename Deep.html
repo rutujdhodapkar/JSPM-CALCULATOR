@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>In-Depth CGPA Analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Remove background, uses iframe for background instead */
+      color: #222;
+      background: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top left university label */
+    .university-label {
+      position: fixed;
+      top: 24px;
+      left: 32px;
+      z-index: 10;
+      color: #fff;
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 16px;
+      background: #16161ea6;
+      border-radius: 32px;
+      box-shadow: 0 2px 8px #0000001a;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Make background iframe cover entire page and be behind content */
+    .rain-bg-iframe {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      border: none;
+      pointer-events: none;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      z-index: 1;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      color: #151515;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      border-radius: 32px;
+      border: none;
+      outline: none;
+      background: #f3f3f3;
+      color: #222;
+      margin-bottom: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 32px;
+      border: none;
+      background: #000;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      background: #222;
+      transform: translateY(-1px);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      text-align: center;
+      min-height: 28px;
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: #777;
+      text-align: center;
+    }
+
+    /* Bottom right copyright and host info */
+    .copyright-bottom-right {
+      position: fixed;
+      bottom: 18px;
+      right: 28px;
+      z-index: 12;
+      background: rgba(30, 30, 40, 0.72);
+      color: #f5f5f5;
+      font-size: 0.96rem;
+      border-radius: 32px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.10);
+      padding: 8px 20px 10px 20px;
+      text-align: right;
+      line-height: 1.5;
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: 0.01em;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    .copyright-bottom-right a {
+      color: #fafafa;
+      text-decoration: underline dotted;
+      font-weight: 500;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top left University label -->
+  <div class="university-label">JSPM UNIVERSITY</div>
+  <!-- Background rain pattern HTML in iframe -->
+  <iframe class="rain-bg-iframe" src="rain pattern.html" title="Rain Pattern"></iframe>
+
+  <div class="card">
+    <h1>In-Depth CGPA Analysis</h1>
+    <p>JSPM University conversion tool with detailed results</p>
+
+    <input
+      type="number"
+      id="cgpa"
+      placeholder="Enter CGPA (0 – 10)"
+      step="0.01"
+      min="0"
+      max="10"
+    />
+
+    <button onclick="convert()">Convert</button>
+
+    <div class="result" id="result" style="text-align: left; padding: 0 10px;"></div>
+
+    <div class="note">
+      Formula used: Percentage = (CGPA − 0.5) × 10
+    </div>
+    <div style="text-align: center; margin-top: 16px;">
+      <a href="index.html">Back to simple converter</a>
+    </div>
+  </div>
+
+  <div class="copyright-bottom-right" id="copyrightNotice">
+    Hosted by Rutuj Dhodapkar, <br> Contact-
+    <a href="https://rutujdhodapkar.vercel.app/contact.html" target="_blank" rel="noopener">rutujdhodapkar.vercel.app/contact</a> <br>
+    <a href="https://rutujdhodapkar.vercel.app/feedback.html" target="_blank" rel="noopener">Give Feedback</a>
+
+  </div>
+
+  <script>
+    function convert() {
+      const cgpa = parseFloat(document.getElementById("cgpa").value);
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+        resultDiv.innerHTML = "⚠️ Enter a valid CGPA between 0 and 10";
+        resultDiv.style.color = "#f87171";
+        resultDiv.style.textAlign = "center";
+        return;
+      }
+
+      const percentage = parseFloat(((cgpa - 0.5) * 10).toFixed(2));
+      let grade = "";
+      let summary = "";
+
+      if (percentage >= 75) {
+        grade = "First Class with Distinction";
+        summary = "Outstanding performance.";
+      } else if (percentage >= 60) {
+        grade = "First Class";
+        summary = "Excellent performance.";
+      } else if (percentage >= 50) {
+        grade = "Second Class";
+        summary = "Good performance.";
+      } else if (percentage >= 40) {
+        grade = "Pass";
+        summary = "Satisfactory performance.";
+      } else {
+        grade = "Fail";
+        summary = "Needs improvement.";
+      }
+
+      resultDiv.style.color = "#333";
+      resultDiv.style.textAlign = "left";
+      resultDiv.innerHTML = `
+        <strong>Percentage:</strong> ${percentage}%<br>
+        <strong>Grade:</strong> ${grade}<br>
+        <strong>Summary:</strong> ${summary}
+      `;
+    }
+
+  </script>
+
+</body>
+</html>
