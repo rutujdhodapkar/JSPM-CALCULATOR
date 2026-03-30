@@ -1,0 +1,6 @@
+browser-use==0.12.5
+langchain-openai==1.1.9
+playwright==1.58.0
+openai==2.16.0
+langchain-core==1.2.23
+langsmith==0.7.22
